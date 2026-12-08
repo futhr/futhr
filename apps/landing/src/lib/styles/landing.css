@@ -117,11 +117,6 @@
 .landing-destination a {
   text-decoration: none;
 }
-.landing-destination a:hover {
-  color: var(--color-paper);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 .identity-only .landing-upper {
   align-items: center;
 }
@@ -141,6 +136,12 @@
 }
 .error-page a {
   text-decoration: underline;
+}
+
+.landing-destination a:hover {
+  color: var(--color-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 @container (width < 48rem) {

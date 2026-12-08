@@ -463,18 +463,18 @@ footer {
   transition: color 150ms ease;
 }
 
-.copy-button:not(:disabled):hover,
-.copy-button:focus-visible {
-  color: var(--accent);
-  background: transparent;
-}
-
 .copy-button svg {
   width: 1.15rem;
   height: 1.15rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
+}
+
+.copy-button:focus-visible,
+.copy-button:not(:disabled):hover {
+  color: var(--accent);
+  background: transparent;
 }
 
 .primary-actions {
@@ -574,13 +574,6 @@ footer {
   appearance: none;
 }
 
-.settings input:focus-visible,
-.dropdown-trigger:focus-visible {
-  border-bottom-color: var(--accent);
-  outline: 0;
-  box-shadow: 0 1px 0 var(--accent);
-}
-
 .dropdown {
   position: relative;
   min-width: 0;
@@ -603,6 +596,13 @@ footer {
   letter-spacing: normal;
   text-align: left;
   text-transform: none;
+}
+
+.settings input:focus-visible,
+.dropdown-trigger:focus-visible {
+  border-bottom-color: var(--accent);
+  outline: 0;
+  box-shadow: 0 1px 0 var(--accent);
 }
 
 .dropdown-trigger::after {

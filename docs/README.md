@@ -96,11 +96,11 @@ duplicates, missing fields, unsafe link protocols, and non-kebab filenames.
 pnpm only, exact versions, lockfile committed and installed with
 `--frozen-lockfile` in CI. The one-day release-age policy in
 `pnpm-workspace.yaml` applies to every package; the 18 November refresh needs no
-exclusions. PostCSS is pinned at 8.5.33, which satisfies Vite 8.3.8's `^8.5.32`
-range. SvelteKit 3 selects cookie 2.0.1 and current Miniflare selects sharp
+exclusions. PostCSS is pinned at 8.5.34, which satisfies Vite 8.4.1's `^8.5.34`
+range. SvelteKit 3 selects cookie 2.0.2 and current Miniflare selects sharp
 0.35.5, so neither needs an override.
 
-The showcase, landing, and waitlist use SvelteKit 3.2.1 with static adapter
+The showcase, landing, and waitlist use SvelteKit 3.5.0 with static adapter
 4.0.1 and Cloudflare adapter 8.0.2. These close GHSA-3r8g-jcqq-3p5j,
 GHSA-6cf5-gc4q-fm3x, GHSA-m9j8-jcmv-hp69, GHSA-rqp5-r3wg-vg35,
 GHSA-jf9x-2fg2-hx4w, and GHSA-5wg4-q3ww-283h; none of the affected features
@@ -123,15 +123,15 @@ rebuilt core from the `futhr/exk_passwd` release pipeline first.
 Storybook uses its own Svelte/Vite config so application adapters cannot
 overwrite its static headers and search-indexing controls.
 
-Vitest 5.1.0 moves with Workers plugin 1.8.4 and Storybook 10.6.7. Workers
+Vitest 5.1.2 moves with Workers plugin 1.10.4 and Storybook 10.6.7. Workers
 tests use Vitest's filesystem module cache again; plugin 1.4.3 fixed loading
 cached modules in Workerd. Cross-origin mutations without a content type receive
 SvelteKit's CSRF rejection; same-origin routing and method tests supply their
-origin explicitly. Vite 8.3.8, Wrangler 4.164.0, Marked 18.2.1, sanitize-html
-2.18.2, jose 6.2.17, Playwright 1.65.1, pnpm 12.21.0, Node 24.22.3, Node 24
+origin explicitly. Vite 8.4.1, Wrangler 4.171.1, Marked 18.4.0, sanitize-html
+2.18.2, jose 6.3.0, Playwright 1.65.2, pnpm 12.21.0, Node 24.22.3, Node 24
 typings, and action-setup 6.1.1 include the reviewed maintenance and security
-fixes. TypeScript remains at 6.0.3: SvelteKit 3.2.1 requires its 6.x peer range,
-and svelte-check 4.7.8 does not declare TypeScript 7 support. `pnpm audit`
+fixes. TypeScript remains at 6.0.3 for compatibility with the current Svelte
+checking toolchain. `pnpm audit`
 still reports GHSA-fc5q-39xc-vjpf in picomatch 4.0.7, which Vite and Vitest use
 for build-time globbing; no patched release exists.
 
@@ -148,13 +148,13 @@ is off in the app suites, whose data-driven tests branch on project fixtures.
 Sources: [SvelteKit migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3),
 [SvelteKit changelog](https://github.com/sveltejs/kit/blob/main/packages/kit/CHANGELOG.md),
 [Vitest migration](https://vitest.dev/guide/migration/),
-[Workers plugin](https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Fvitest-plugin%401.8.4),
-[Wrangler](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.164.0),
+[Workers plugin](https://github.com/cloudflare/workers-sdk/releases/tag/%40cloudflare%2Fvitest-plugin%401.10.4),
+[Wrangler](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.1),
 [Storybook](https://github.com/storybookjs/storybook/releases/tag/v10.6.7),
-[Vite](https://github.com/vitejs/vite/releases/tag/v8.3.8),
-[Marked](https://github.com/markedjs/marked/releases/tag/v18.2.1),
-[PostCSS](https://github.com/postcss/postcss/releases/tag/8.5.33),
-[Biome](https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.8), and
+[Vite](https://github.com/vitejs/vite/releases/tag/v8.4.1),
+[Marked](https://github.com/markedjs/marked/releases/tag/v18.4.0),
+[PostCSS](https://github.com/postcss/postcss/releases/tag/8.5.34),
+[Biome](https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.10), and
 [pnpm](https://github.com/pnpm/pnpm/releases/tag/v12.21.0).
 
 ## Documents
