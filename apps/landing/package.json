@@ -20,7 +20,7 @@
     "@cloudflare/vitest-plugin": "1.10.4",
     "@fontsource-variable/archivo": "5.3.1",
     "@playwright/test": "1.65.2",
-    "@sveltejs/adapter-cloudflare": "8.0.2",
+    "@sveltejs/adapter-cloudflare": "9.0.1",
     "@sveltejs/kit": "3.5.0",
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tailwindcss/vite": "4.3.5",
