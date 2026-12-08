@@ -288,8 +288,8 @@ importers:
         specifier: 1.65.2
         version: 1.65.2
       '@swmansion/popcorn':
-        specifier: 0.3.3
-        version: 0.3.3(esbuild@0.28.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 1.0.2
+        version: 1.0.2(esbuild@0.28.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@types/node':
         specifier: 24.19.4
         version: 24.19.4
@@ -1457,8 +1457,8 @@ packages:
       svelte: ^5.46.4
       vite: ^8.0.0-beta.7 || ^8.0.0
 
-  '@swmansion/popcorn@0.3.3':
-    resolution: {integrity: sha512-G/CDGt3TEeIVAAQnM0inBmzKixXUBLA0vUfsA3mfaASw1QKJNNesX/CikWFUerw68eZDKki3RVUufeQQAOD04w==}
+  '@swmansion/popcorn@1.0.2':
+    resolution: {integrity: sha512-AtXbJ0w72/SDCCXjkUoe9mGslQhyUwm9rGyjdU+InCWYSuwapf3a8p4JTL4T0HHcg+rSVzQ6dQNpRIhDPyvtrw==}
     peerDependencies:
       esbuild: '>=0.17.0'
       rollup: '>=4.0.0'
@@ -3542,7 +3542,7 @@ snapshots:
       vite: 8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@swmansion/popcorn@0.3.3(esbuild@0.28.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@swmansion/popcorn@1.0.2(esbuild@0.28.2)(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     optionalDependencies:
       esbuild: 0.28.2
       vite: 8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
