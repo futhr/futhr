@@ -10,7 +10,7 @@ export default defineConfig({
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),
-      adapter: adapter({ config: 'wrangler.build.toml' }),
+      adapter: adapter({ remoteBindings: false }),
       inlineStyleThreshold: 0,
       csp: {
         mode: 'hash',

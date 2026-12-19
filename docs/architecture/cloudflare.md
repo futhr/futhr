@@ -446,9 +446,11 @@ cancel a run already publishing; pending pushes can be superseded by newer pushe
 The check jobs archive the built showcase, Storybook, landing, and public waitlist
 outputs after their tests and dry runs. The deployment job downloads artifacts
 from that same run and restores them without rebuilding. The Worker archives
-include the complete generated `.svelte-kit` directory. Each adapter writes
-`cloudflare/worker/index.js` and a separate `cloudflare/client/` asset tree.
-The builds remove Wrangler's generated config redirect. Both the dry runs and
+include the complete generated `.svelte-kit` directory. Each adapter reads
+`cloudflare.config.ts` at build time. The shared `scripts/finalize-worker.ts`
+validates the Cloudflare build output and moves only the bundle and assets into
+`.svelte-kit/cloudflare/worker/` and `.svelte-kit/cloudflare/client/`. The
+generated deployment config stays out of the archive. Both the dry runs and
 production deploys select the checked-in Wrangler configs explicitly.
 The showcase archive includes its generated TypeScript config for bundling the
 redirect Worker. Artifact retention is three

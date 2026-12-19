@@ -101,7 +101,7 @@ range. SvelteKit 3 selects cookie 2.0.2 and current Miniflare selects sharp
 0.35.5, so neither needs an override.
 
 The showcase, landing, and waitlist use SvelteKit 3.5.0 with static adapter
-4.0.1 and Cloudflare adapter 9.0.1. These close GHSA-3r8g-jcqq-3p5j,
+4.0.1 and Cloudflare adapter 10.0.1. These close GHSA-3r8g-jcqq-3p5j,
 GHSA-6cf5-gc4q-fm3x, GHSA-m9j8-jcmv-hp69, GHSA-rqp5-r3wg-vg35,
 GHSA-jf9x-2fg2-hx4w, and GHSA-5wg4-q3ww-283h; none of the affected features
 (remote functions, server route resolution, Vercel route config, prerendered

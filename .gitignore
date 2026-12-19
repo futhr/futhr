@@ -1,5 +1,7 @@
 node_modules/
 .svelte-kit/
+apps/*/.cloudflare/output/
+apps/*/.cloudflare/types/
 .vitest-attachments/
 build/
 coverage/

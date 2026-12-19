@@ -10,10 +10,7 @@ export default defineConfig({
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),
-      adapter: adapter({
-        config: 'wrangler.build.toml',
-        platformProxy: { configPath: 'wrangler.toml' }
-      }),
+      adapter: adapter({ remoteBindings: false }),
       // The nonce policy for HTML pages, first-party only. src/hooks.server.ts
       // closes every other response, and _headers covers the asset layer.
       csp: {

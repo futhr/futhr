@@ -35,10 +35,10 @@ Edit `src/lib/projects.ts` for page content and the standalone SVGs under
 
 ## Build and routing
 
-The adapter reads `wrangler.build.toml` and writes the server to
-`.svelte-kit/cloudflare/worker/index.js`. Only the sibling `client/` directory
-provides static assets. The build removes the adapter's Wrangler redirect so
-local commands use the checked-in host gate. Never deploy the build config.
+The adapter reads `cloudflare.config.ts` at build time. The build validates the
+Cloudflare output and moves the server and assets into `.svelte-kit/cloudflare/`.
+The server entry is `worker/index.js`. Only the sibling `client/` directory
+provides static assets. Never deploy the adapter output directly.
 
 `wrangler.toml` deploys `src/worker.ts`, a host gate in front of the generated
 adapter. The asset layer runs the Worker first. This protects the host boundary
