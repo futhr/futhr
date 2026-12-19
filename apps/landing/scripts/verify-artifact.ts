@@ -1,19 +1,24 @@
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const root = '.svelte-kit/cloudflare'
-const forbidden =
+const forbiddenClient =
   /(?:waitlist|subscribe|withdrawal|turnstile|D1Database|EMAIL_KEY|localStorage|sessionStorage)/i
-const inspect = async (directory: string): Promise<void> => {
+// Server chunks include SvelteKit's AsyncLocalStorage and stream subscribers.
+const forbiddenWorker =
+  /(?:waitlist|\/subscribe|withdrawal|turnstile|D1Database|EMAIL_KEY|\blocalStorage|sessionStorage)/i
+
+const inspect = async (directory: string, client: boolean): Promise<void> => {
+  const forbidden = client ? forbiddenClient : forbiddenWorker
   const entries = await readdir(directory, { withFileTypes: true })
   await Promise.all(
     entries.map(async (entry) => {
       const path = join(directory, entry.name)
       if (entry.isDirectory()) {
-        await inspect(path)
+        await inspect(path, client)
         return
       }
-      if (path.endsWith('.js') && !path.endsWith('/app.js')) {
+      if (client && path.endsWith('.js')) {
         throw new Error(`Unexpected client script: ${path}`)
       }
       if (
@@ -26,11 +31,5 @@ const inspect = async (directory: string): Promise<void> => {
   )
 }
 
-await inspect(root)
-// The adapter's default ignore file names _worker.js even when its output has
-// another name. Keep server code out of the static asset upload explicitly.
-const ignorePath = join(root, '.assetsignore')
-const ignores = await readFile(ignorePath, 'utf8')
-if (!ignores.split('\n').includes('app.js')) {
-  await writeFile(ignorePath, `${ignores}\napp.js\n`)
-}
+await inspect(join(root, 'client'), true)
+await inspect(join(root, 'worker'), false)

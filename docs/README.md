@@ -101,7 +101,7 @@ range. SvelteKit 3 selects cookie 2.0.2 and current Miniflare selects sharp
 0.35.5, so neither needs an override.
 
 The showcase, landing, and waitlist use SvelteKit 3.5.0 with static adapter
-4.0.1 and Cloudflare adapter 8.0.2. These close GHSA-3r8g-jcqq-3p5j,
+4.0.1 and Cloudflare adapter 9.0.1. These close GHSA-3r8g-jcqq-3p5j,
 GHSA-6cf5-gc4q-fm3x, GHSA-m9j8-jcmv-hp69, GHSA-rqp5-r3wg-vg35,
 GHSA-jf9x-2fg2-hx4w, and GHSA-5wg4-q3ww-283h; none of the affected features
 (remote functions, server route resolution, Vercel route config, prerendered
@@ -131,9 +131,8 @@ origin explicitly. Vite 8.4.1, Wrangler 4.171.1, Marked 18.4.0, sanitize-html
 2.18.2, jose 6.3.0, Playwright 1.65.2, pnpm 12.21.0, Node 24.22.3, Node 24
 typings, and action-setup 6.1.1 include the reviewed maintenance and security
 fixes. TypeScript remains at 6.0.3 for compatibility with the current Svelte
-checking toolchain. `pnpm audit`
-still reports GHSA-fc5q-39xc-vjpf in picomatch 4.0.7, which Vite and Vitest use
-for build-time globbing; no patched release exists.
+checking toolchain. Dependabot keeps Node typings on the runtime major and
+leaves Popcorn minor and major upgrades to the core release process.
 
 Biome 2.6.8 moved the selected Playwright rules out of nursery into the
 `playwright` domain, which `biome.json` enables for Playwright tests and

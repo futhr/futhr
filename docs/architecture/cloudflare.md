@@ -382,11 +382,11 @@ pnpm redirects:deploy
 pnpm storybook:deploy
 
 pnpm build:waitlist
-pnpm --filter waitlist exec wrangler deploy --env=""
+pnpm --filter waitlist exec wrangler deploy --config wrangler.toml --env=""
 pnpm --filter waitlist exec wrangler deploy --config wrangler.admin.toml
 
 pnpm build:landing
-pnpm --filter landing exec wrangler deploy --env=""
+pnpm --filter landing exec wrangler deploy --config wrangler.toml --env=""
 ```
 
 The site uses the Pages command while `wrangler.toml` contains
@@ -398,9 +398,9 @@ These commands only bundle and validate the Worker deployment packages:
 ```sh
 pnpm exec wrangler deploy --config wrangler.redirects.jsonc --dry-run
 pnpm exec wrangler deploy --config wrangler.storybook.toml --dry-run
-pnpm --filter waitlist exec wrangler deploy --env="" --dry-run
+pnpm --filter waitlist exec wrangler deploy --config wrangler.toml --env="" --dry-run
 pnpm --filter waitlist exec wrangler deploy --config wrangler.admin.toml --dry-run
-pnpm --filter landing exec wrangler deploy --env="" --dry-run
+pnpm --filter landing exec wrangler deploy --config wrangler.toml --env="" --dry-run
 ```
 
 CI runs tests and these five dry runs on pull requests and pushes to `main`.
@@ -446,9 +446,10 @@ cancel a run already publishing; pending pushes can be superseded by newer pushe
 The check jobs archive the built showcase, Storybook, landing, and public waitlist
 outputs after their tests and dry runs. The deployment job downloads artifacts
 from that same run and restores them without rebuilding. The Worker archives
-include the complete generated `.svelte-kit` directory: adapter entries import
-their generated server and manifest from outside `cloudflare/`. Tar preserves
-`.assetsignore`, which keeps the landing server code out of the static upload.
+include the complete generated `.svelte-kit` directory. Each adapter writes
+`cloudflare/worker/index.js` and a separate `cloudflare/client/` asset tree.
+The builds remove Wrangler's generated config redirect. Both the dry runs and
+production deploys select the checked-in Wrangler configs explicitly.
 The showcase archive includes its generated TypeScript config for bundling the
 redirect Worker. Artifact retention is three
 days; after expiry, rerun all jobs to recreate the artifacts.
@@ -530,8 +531,8 @@ a zone redirect. No preload or `includeSubDomains` is configured. Invocation log
 observability and traces are sampled at one percent.
 The SvelteKit hook bypasses the adapter's internal Cache API with `no-store`;
 the outer gate alone sets the public page cache policy, avoiding stale HTML
-after a build changes the stylesheet hash. Server `app.js` is excluded from
-the asset upload.
+after a build changes the stylesheet hash. The static upload reads only
+`.svelte-kit/cloudflare/client/`.
 
 The Bohwalli and Entvue redirects and the Futhr showcase receive zone-level
 host-only HSTS and `nosniff` at the edge. The one-year HSTS maximum applies to

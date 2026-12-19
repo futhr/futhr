@@ -111,6 +111,8 @@ describe('production Worker', () => {
     '/projects/reloved/favicon.svg',
     '/projects%2freloved/favicon.svg',
     '/app.js',
+    '/worker/index.js',
+    '/worker/wrangler.json',
     '/_app/version.json',
     '/__data.json',
     '/withdraw',

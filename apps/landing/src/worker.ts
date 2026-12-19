@@ -1,4 +1,4 @@
-import app from '../.svelte-kit/cloudflare/app.js'
+import app from '../.svelte-kit/cloudflare/worker/index.js'
 import { assetFiles } from './lib/asset-files'
 import { applyHeaders } from './lib/headers'
 import { resolveHost } from './lib/resolve-host'

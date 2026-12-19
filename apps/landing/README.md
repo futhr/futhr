@@ -27,7 +27,7 @@ release checks must use the built Worker.
 | `pnpm check:landing` | Generate runtime types and check Svelte/TypeScript |
 | `pnpm test:landing` | Unit, component, workerd, and desktop/mobile browser tests |
 | `pnpm landing:icons` | Regenerate committed icons and 1200×630 social images |
-| `pnpm --filter landing exec wrangler deploy --env="" --dry-run` | Validate the production bundle and config without publishing |
+| `pnpm --filter landing exec wrangler deploy --config wrangler.toml --env="" --dry-run` | Validate the production bundle and config without publishing |
 
 Edit `src/lib/projects.ts` for page content and the standalone SVGs under
 `../../src/lib/marks` for marks. The shared Svelte adapters live under
@@ -35,9 +35,10 @@ Edit `src/lib/projects.ts` for page content and the standalone SVGs under
 
 ## Build and routing
 
-`wrangler.build.toml` is adapter output configuration only. It writes
-`.svelte-kit/cloudflare/app.js`; the artifact check excludes that server file
-from the static upload. Never deploy the build config.
+The adapter reads `wrangler.build.toml` and writes the server to
+`.svelte-kit/cloudflare/worker/index.js`. Only the sibling `client/` directory
+provides static assets. The build removes the adapter's Wrangler redirect so
+local commands use the checked-in host gate. Never deploy the build config.
 
 `wrangler.toml` deploys `src/worker.ts`, a host gate in front of the generated
 adapter. The asset layer runs the Worker first. This protects the host boundary

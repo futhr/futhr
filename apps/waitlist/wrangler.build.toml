@@ -1,0 +1,8 @@
+# SvelteKit supplies the entry and asset paths. Deploy only wrangler.toml.
+name = "waitlist-web-build"
+compatibility_date = "2026-09-03"
+workers_dev = false
+preview_urls = false
+
+[assets]
+binding = "ASSETS"

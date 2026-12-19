@@ -30,7 +30,7 @@ jobs:
           run_install: false
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -108,7 +108,7 @@ jobs:
         with:
           run_install: false
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -121,11 +121,10 @@ jobs:
       - name: Run landing tests
         run: pnpm test:landing
       - name: Validate landing deployment package
-        run: pnpm --filter landing exec wrangler deploy --env="" --dry-run
+        run: pnpm --filter landing exec wrangler deploy --config wrangler.toml --env="" --dry-run
         env:
           WRANGLER_SEND_METRICS: 'false'
 
-      # The adapter entry imports its generated server and manifest outside cloudflare/.
       - name: Package tested landing artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: tar -czf deployment-landing.tar.gz apps/landing/.svelte-kit
@@ -151,7 +150,7 @@ jobs:
         with:
           run_install: false
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -183,7 +182,7 @@ jobs:
           run_install: false
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm
@@ -208,7 +207,7 @@ jobs:
 
       - name: Validate waitlist deployment packages
         run: |
-          pnpm --filter waitlist exec wrangler deploy --env="" --dry-run
+          pnpm --filter waitlist exec wrangler deploy --config wrangler.toml --env="" --dry-run
           pnpm --filter waitlist exec wrangler deploy --config wrangler.admin.toml --dry-run
         env:
           WRANGLER_SEND_METRICS: 'false'
@@ -252,7 +251,7 @@ jobs:
           run_install: false
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: pnpm

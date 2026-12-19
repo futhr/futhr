@@ -44,7 +44,10 @@ tests/                unit (Node), workers (workerd against the built Worker), e
 ```
 
 The public Worker is SvelteKit on `@sveltejs/adapter-cloudflare`, rendered per
-request; `pnpm build` writes it and its hashed assets to `.svelte-kit/cloudflare/`.
+request. The adapter reads `wrangler.build.toml` only during the build. It writes
+`worker/index.js` and a separate `client/` asset directory under
+`.svelte-kit/cloudflare/`. The build removes the generated Wrangler redirect.
+Use `wrangler.toml` for local and production bindings.
 The style system is the showcase's `src/lib/styles/site.css`, imported unchanged;
 the marks are the showcase's logo components. Brand identity is the mark, the
 name, the closing line, and the metadata. There are no per-brand colours and no

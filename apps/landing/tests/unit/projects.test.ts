@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { projects } from '../../src/lib/projects.ts'
 import { resolveHost } from '../../src/lib/resolve-host.ts'
 
+const assetDirectories = /^directory = .+$/gm
+
 describe('closed project map', () => {
   it.each(Object.values(projects))('resolves $host and its explicit local stand-in', (project) => {
     expect(resolveHost(project.host)?.project).toBe(project)
@@ -34,6 +36,14 @@ describe('closed project map', () => {
       expect(landing).not.toContain(`pattern = "www.${host}"`)
       expect(waitlist).toContain(`pattern = "${host}"`)
       expect(waitlist).toContain(`pattern = "www.${host}"`)
+    }
+    expect(landing).toContain('main = "src/worker.ts"')
+    expect(waitlist).toContain('main = ".svelte-kit/cloudflare/worker/index.js"')
+    for (const config of [landing, waitlist]) {
+      expect(config.match(assetDirectories)).toEqual([
+        'directory = ".svelte-kit/cloudflare/client"',
+        'directory = ".svelte-kit/cloudflare/client"'
+      ])
     }
     expect(landing).toContain('run_worker_first = true')
     expect(landing).not.toContain('d1_databases')

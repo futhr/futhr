@@ -49,6 +49,10 @@ describe('browser-core release controls', () => {
       popcorn_commit: 'bcb675badf61e428b2c8466f3fbd2bcb587b2d5d',
       popcorn_version: '0.3.3'
     })
+    const pkg = await readJson<{ devDependencies: Record<string, string> }>(
+      resolve(appDirectory, 'package.json')
+    )
+    expect(pkg.devDependencies['@swmansion/popcorn']).toBe(manifest.runtime.popcorn_version)
     expect(manifest.futhr_source_commit).toMatch(commitPattern)
     expect(typeof manifest.futhr_source_dirty).toBe('boolean')
     expect(manifest.exk_passwd).toEqual({
