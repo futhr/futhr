@@ -236,6 +236,7 @@ only copy of the approved text; `docs/README.md` indexes the remaining documents
 ## Git
 
 - Commit only when asked. Never push, force-push, or rewrite history unless asked.
+- Limit commit subjects to 70 characters, including the prefix.
 - Keep each commit a logical change. Inspect the diff and stage only the requested
   work; keep build artifacts, coverage, dependencies, and client state out of Git.
 - Use a single line, `<type>: <subject>`, with an imperative subject starting in
