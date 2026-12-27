@@ -23,6 +23,23 @@ describe('closed project map', () => {
   ])('rejects %s', (host) => {
     expect(resolveHost(host)).toBeUndefined()
   })
+  it('routes every deployed domain to one canonical project without a redirect loop', async () => {
+    const config = await readFile('wrangler.toml', 'utf8')
+    const routes = Array.from(config.matchAll(/^pattern = "([^"]+)"$/gm), (match) => match[1] ?? '')
+    const expected = Object.values(projects).flatMap(({ host }) => [host, `www.${host}`])
+
+    expect(new Set(routes).size).toBe(routes.length)
+    expect(routes).toHaveLength(expected.length)
+    expect(new Set(routes)).toEqual(new Set(expected))
+    for (const host of routes) {
+      const match = resolveHost(host)
+      if (!match) {
+        throw new Error(`No project owns ${host}`)
+      }
+      expect(match.redirect).toBe(host !== match.project.host)
+      expect(resolveHost(match.project.host)).toEqual({ project: match.project, redirect: false })
+    }
+  })
   it('gives each Worker sole ownership of its domains', async () => {
     const landing = await readFile('wrangler.toml', 'utf8')
     const waitlist = await readFile('../waitlist/wrangler.toml', 'utf8')
