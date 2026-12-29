@@ -9,13 +9,6 @@ describe('Domain redirects', () => {
     expect(response.headers.get('location')).toBe('https://futhr.io/work/wotex?source=bohwalli')
   })
 
-  it('redirects Entvue while preserving the path and query string', () => {
-    const response = worker.fetch(new Request('https://www.entvue.com/work?source=entvue'))
-
-    expect(response.status).toBe(301)
-    expect(response.headers.get('location')).toBe('https://futhr.io/work?source=entvue')
-  })
-
   it('redirects a legacy root to the Futhr root', () => {
     const response = worker.fetch(new Request('https://www.bohwalli.se/'))
 
@@ -30,7 +23,7 @@ describe('Domain redirects', () => {
   })
 
   it('keeps protocol-relative paths on the approved destination', () => {
-    const response = worker.fetch(new Request('https://entvue.com//example.com/path?x=1'))
+    const response = worker.fetch(new Request('https://bohwalli.se//example.com/path?x=1'))
 
     expect(response.headers.get('location')).toBe('https://futhr.io//example.com/path?x=1')
   })

@@ -35,6 +35,15 @@ for `wotex.io` and `ghostshift.se`.
 It collects nothing, binds only static assets, and serves no client JavaScript.
 Reloved and Recetas are waitlist brands. See [project-landings.md](project-landings.md).
 
+## Entvue domain removed — 29 December 2026
+
+The `entvue.com` registration lapsed on 5 December and the registrar placed the
+domain on `clientHold`, so it no longer resolves. Actions run `52464286581`
+published the waitlist and landing Workers, then failed on the Entvue zone's
+Worker routes with authentication error `10000`, before the Storybook and Pages
+steps. The redirect Worker now covers `bohwalli.se`, `www.bohwalli.se`, and
+`www.futhr.io` only. The dated records below describe Entvue as it was then.
+
 ## Release verification — 28 October 2026
 
 GitHub Actions run `40471723639`, for commit
@@ -536,8 +545,8 @@ the outer gate alone sets the public page cache policy, avoiding stale HTML
 after a build changes the stylesheet hash. The static upload reads only
 `.svelte-kit/cloudflare/client/`.
 
-The Bohwalli and Entvue redirects and the Futhr showcase receive zone-level
-host-only HSTS and `nosniff` at the edge. The one-year HSTS maximum applies to
+The Bohwalli redirects and the Futhr showcase receive zone-level host-only HSTS
+and `nosniff` at the edge. The one-year HSTS maximum applies to
 each requested hostname; `includeSubDomains` and preload remain excluded until
 every hostname on each registrable domain has been inventoried.
 
