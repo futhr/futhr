@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Fridays, so that the results are in for the weekend.
+    - cron: '17 4 * * 5'
 
 permissions:
   contents: read
