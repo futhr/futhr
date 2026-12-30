@@ -2,7 +2,36 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { projects } from '../../src/lib/projects.ts'
 
+// Keep the published destinations independent of the Worker catalogue.
+const destinations = {
+  wotex: 'https://github.com/wotex-project',
+  ghostshift: 'https://github.com/ghostshift-assembly'
+}
+
 for (const project of Object.values(projects)) {
+  test(`${project.name}: a stale project path leads back to its own landing page`, async ({
+    page
+  }) => {
+    const root = `http://${project.id}.localhost:24176/`
+    const stale = await page.goto(`${root}projects/retired`)
+    expect(stale?.status()).toBe(404)
+    await page.getByRole('link', { name: project.host, exact: true }).click()
+    await expect(page).toHaveURL(root)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      `https://${project.host}/`
+    )
+    await expect(page.getByRole('heading', { level: 1, name: project.name })).toBeVisible()
+
+    const link = page.getByRole('link')
+    await expect(link).toHaveAttribute('href', destinations[project.id])
+    // Observe the browser's navigation without contacting the destination.
+    await page.route('https://**', (route) => route.fulfill({ status: 204 }))
+    const navigation = page.waitForRequest((request) => request.isNavigationRequest())
+    await link.click()
+    expect((await navigation).url()).toBe(destinations[project.id])
+  })
+
   test(`${project.name}: responsive, accessible and self-contained`, async ({ page }, info) => {
     const requests: string[] = []
     const failedResponses: string[] = []
